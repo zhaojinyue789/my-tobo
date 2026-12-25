@@ -13,8 +13,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22.20.0"
-          cache: npm
-          cache-dependency-path: attachment-test/heybox-miniapp/package.json
       - name: Install dependencies
         working-directory: attachment-test/heybox-miniapp
         run: npm install --no-audit --no-fund
