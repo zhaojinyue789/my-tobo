@@ -16,21 +16,6 @@ jobs:
       - name: Install dependencies
         working-directory: attachment-test/heybox-miniapp
         run: npm install --no-audit --no-fund
-      - name: Build official starter template
-        run: |
-          npx --yes @heybox/hb-sdk@latest create hb-template-check
-          cd hb-template-check
-          npm install --no-audit --no-fund
-          npm run build
-      - name: Inspect project files
-        working-directory: attachment-test/heybox-miniapp
-        run: pwd && ls -la && ls -la src && cat vite.config.js
-      - name: Plain Vite diagnostic
-        working-directory: attachment-test/heybox-miniapp
-        run: |
-          echo 'export default { root: process.cwd(), base: "./" };' > /tmp/vite-plain.config.mjs
-          npx vite build --config /tmp/vite-plain.config.mjs --outDir /tmp/heybox-plain-dist
-          find /tmp/heybox-plain-dist -maxdepth 3 -type f -print
       - name: Build mini app
         working-directory: attachment-test/heybox-miniapp
-        run: npm run build || (find dist -maxdepth 3 -type f -print 2>/dev/null || true; exit 1)
+        run: npm run build
