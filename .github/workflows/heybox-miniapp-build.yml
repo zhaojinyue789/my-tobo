@@ -19,6 +19,12 @@ jobs:
       - name: Inspect project files
         working-directory: attachment-test/heybox-miniapp
         run: pwd && ls -la && ls -la src && cat vite.config.js
+      - name: Plain Vite diagnostic
+        working-directory: attachment-test/heybox-miniapp
+        run: |
+          printf 'export default { root: process.cwd(), base: "./" };\\n' > /tmp/vite-plain.config.mjs
+          npx vite build --config /tmp/vite-plain.config.mjs --outDir /tmp/heybox-plain-dist
+          find /tmp/heybox-plain-dist -maxdepth 3 -type f -print
       - name: Build mini app
         working-directory: attachment-test/heybox-miniapp
         run: npm run build || (find dist -maxdepth 3 -type f -print 2>/dev/null || true; exit 1)
