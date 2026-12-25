@@ -12,7 +12,7 @@
     "@heybox/hb-sdk": "^0.10.3"
   },
   "devDependencies": {
-    "vite": "^7.3.1"
+    "vite": "^8.4.6"
   },
   "heybox": {
     "name": "靠近的方式",
