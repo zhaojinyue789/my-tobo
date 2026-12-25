@@ -16,6 +16,9 @@ jobs:
       - name: Install dependencies
         working-directory: attachment-test/heybox-miniapp
         run: npm install --no-audit --no-fund
+      - name: Inspect project files
+        working-directory: attachment-test/heybox-miniapp
+        run: pwd && ls -la && ls -la src && cat vite.config.js
       - name: Build mini app
         working-directory: attachment-test/heybox-miniapp
-        run: npm run build
+        run: npm run build || (find dist -maxdepth 3 -type f -print 2>/dev/null || true; exit 1)
