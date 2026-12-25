@@ -16,6 +16,12 @@ jobs:
       - name: Install dependencies
         working-directory: attachment-test/heybox-miniapp
         run: npm install --no-audit --no-fund
+      - name: Build official starter template
+        run: |
+          npx --yes @heybox/hb-sdk@latest create hb-template-check
+          cd hb-template-check
+          npm install --no-audit --no-fund
+          npm run build
       - name: Inspect project files
         working-directory: attachment-test/heybox-miniapp
         run: pwd && ls -la && ls -la src && cat vite.config.js
