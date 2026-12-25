@@ -1,0 +1,23 @@
+name: Heybox mini app build
+on:
+  push:
+    paths:
+      - "attachment-test/heybox-miniapp/**"
+      - ".github/workflows/heybox-miniapp-build.yml"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.20.0"
+          cache: npm
+          cache-dependency-path: attachment-test/heybox-miniapp/package.json
+      - name: Install dependencies
+        working-directory: attachment-test/heybox-miniapp
+        run: npm install --no-audit --no-fund
+      - name: Build mini app
+        working-directory: attachment-test/heybox-miniapp
+        run: npm run build
